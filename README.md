@@ -1,8 +1,8 @@
-# Genshin Pilot
+# Genshin Agent Bridge
 
-让视觉语言模型读取《原神》画面，用键盘和鼠标执行下一步。
+让 LLM Agent 读取《原神》画面并执行键鼠操作的 Windows CLI。首个计划接入的工具是 BetterGI（更好的原神）。
 
-Genshin Pilot 是一个 Windows 本地工具。你的程序发来 `capture`，它就返回游戏窗口的 PNG。把图片交给视觉模型后，可以用同一张图上的像素坐标点击，也可以发送按键或滚轮。操作完成后再截一帧，模型就能看到结果。模型由调用方选择和接入。
+Genshin Agent Bridge 是一个 Windows 本地工具。你的程序发来 `capture`，它就返回游戏窗口的 PNG。把图片交给视觉模型后，可以用同一张图上的像素坐标点击，也可以发送按键或滚轮。操作完成后再截一帧，模型就能看到结果。模型由调用方选择和接入。
 
 例如，模型在一张截图中看到了两个交互选项。调用方可以发送一次 `wheel_current`，让鼠标在原地滚动一格，然后把新截图交给模型，检查选中标记是否移到了另一项。滚轮成功发出和选项成功切换是两个独立的观察结果。
 
@@ -27,19 +27,19 @@ python update_artifacts.py
 ```powershell
 .\start-bridge.ps1 -Ttl 1800 -Idle 300
 
-function Invoke-Pilot([hashtable]$request) {
+function Invoke-GenshinBridge([hashtable]$request) {
     $reply = $request | ConvertTo-Json -Compress | python -X utf8 .\debug_tool.py --via-bridge
     if ($LASTEXITCODE -ne 0) { throw ($reply -join [Environment]::NewLine) }
     $reply | ConvertFrom-Json
 }
 
-$found = Invoke-Pilot @{ op = 'query' }
+$found = Invoke-GenshinBridge @{ op = 'query' }
 if ($found.status -ne 'success' -or $found.candidates.Count -ne 1) {
     throw '请先确认唯一的游戏窗口。'
 }
 $window = $found.candidates[0]
-$binding = (Invoke-Pilot @{ op = 'bind'; pid = $window.pid; hwnd = $window.hwnd }).binding
-$frame = Invoke-Pilot @{ op = 'capture'; binding = $binding }
+$binding = (Invoke-GenshinBridge @{ op = 'bind'; pid = $window.pid; hwnd = $window.hwnd }).binding
+$frame = Invoke-GenshinBridge @{ op = 'capture'; binding = $binding }
 if ($frame.status -ne 'success') { throw $frame.status }
 $frame.path
 ```
@@ -48,7 +48,7 @@ $frame.path
 
 ## 让模型执行一步
 
-先用 `Invoke-Pilot @{ op = 'shutdown' }` 关闭之前的只读后台，再用下列命令开启输入。重新执行上面从 `query` 到 `capture` 的步骤，取得本次绑定和画面。
+先用 `Invoke-GenshinBridge @{ op = 'shutdown' }` 关闭之前的只读后台，再用下列命令开启输入。重新执行上面从 `query` 到 `capture` 的步骤，取得本次绑定和画面。
 
 ```powershell
 .\start-bridge.ps1 -AllowInput -Ttl 1800 -Idle 300
@@ -57,12 +57,12 @@ $frame.path
 当模型从当前图片中确认需要滚动时，执行这一条，再截图检查画面。这个操作只发送滚轮事件，保持鼠标位置。
 
 ```powershell
-Invoke-Pilot @{ op = 'wheel_current'; binding = $binding; enable_input = $true; delta = -120 }
-$after = Invoke-Pilot @{ op = 'capture'; binding = $binding }
+Invoke-GenshinBridge @{ op = 'wheel_current'; binding = $binding; enable_input = $true; delta = -120 }
+$after = Invoke-GenshinBridge @{ op = 'capture'; binding = $binding }
 if ($after.status -eq 'success') { $after.path }
 ```
 
-输入要求游戏在前台，每次请求需带 `enable_input:true`。工具会核对窗口身份，并在点击前检查位置和遮挡。如果窗口被重建、失焦或指针被移开，请重新观察。使用结束后运行 `Invoke-Pilot @{ op = 'shutdown' }`。上例后台最长运行 30 分钟，空闲 5 分钟自动退出。
+输入要求游戏在前台，每次请求需带 `enable_input:true`。工具会核对窗口身份，并在点击前检查位置和遮挡。如果窗口被重建、失焦或指针被移开，请重新观察。使用结束后运行 `Invoke-GenshinBridge @{ op = 'shutdown' }`。上例后台最长运行 30 分钟，空闲 5 分钟自动退出。
 
 ## 进一步使用
 
