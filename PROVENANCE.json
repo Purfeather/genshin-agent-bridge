@@ -1,0 +1,161 @@
+{
+  "source_tree": "babalae/better-genshin-impact",
+  "git_commit": null,
+  "source_version": "0.66.2-alpha.2",
+  "references": [
+    {
+      "path": "GameTask/AutoSkip/AutoSkipTrigger.cs",
+      "sha256": "eb3ccd9ba2e2cbfe60e73c46fc8b69433323423e16898b24d474f5736b996d95"
+    },
+    {
+      "path": "GameTask/Common/Job/ChooseTalkOptionTask.cs",
+      "sha256": "8acacc83a2aaff2eeb9c9c30a7d7399ce642d5d6b62fa9a024766e1ed95c5739"
+    },
+    {
+      "path": "GameTask/Common/BgiVision/BvStatus.cs",
+      "sha256": "d58fa3bf351c87c7409f88752ea3521dd3b1ecf4185803ab6194aa86f0ba1a97"
+    },
+    {
+      "path": "Core/Recognition/RecognitionAssets.cs",
+      "sha256": "44aa0586243da70460d2dd0f0bd90d18d0d738f5c97535fad59395da9058d82c"
+    },
+    {
+      "path": "Core/Recognition/RecognitionObject.cs",
+      "sha256": "4e014b4635c75d5fff7b01cb021db199bc191735605b3ea0109d5795a3d3344b"
+    },
+    {
+      "path": "GameTask/AutoSkip/Assets/Recognition.json",
+      "sha256": "d643eb23cbf2cda534f9eb5e6a6d968b580a25da45ab1d4fc32176509c432b23"
+    },
+    {
+      "path": "GameTask/Common/Element/Assets/Recognition.json",
+      "sha256": "7d3918755ad29cc732c406d93340cea8480fd5d2ab59f10fd46f229c30906e8c"
+    },
+    {
+      "path": "GameTask/AutoFight/Assets/Recognition.json",
+      "sha256": "4285639401a03b7bb103ba1e89efcd891618c116e516b56d5d0b8859b1859af4"
+    }
+  ],
+  "assets": [
+    {
+      "asset": "btn_black_confirm.png",
+      "source": "GameTask/Common/Element/Assets/1920x1080/btn_black_confirm.png",
+      "sha256": "9bcaac1ac3c5f933f1ad8e5de16f166f903ad686d0e745bd3d670ce362914dfe"
+    },
+    {
+      "asset": "btn_white_confirm.png",
+      "source": "GameTask/Common/Element/Assets/1920x1080/btn_white_confirm.png",
+      "sha256": "8922cfce7f54deeae38d3de136cbad926aac9d51c6d212f0f9ea74c766c9fde7"
+    },
+    {
+      "asset": "btn_white_recover.png",
+      "source": "GameTask/Common/Element/Assets/1920x1080/btn_white_recover.png",
+      "sha256": "148a8c3b0c9ceec98212ca92028b6a45511c6eae5be9cd01253d8757dbef88ff"
+    },
+    {
+      "asset": "chat_exit.png",
+      "source": "GameTask/AutoSkip/Assets/1920x1080/chat_exit.png",
+      "sha256": "ca6984bb5ba939639695c1bded1c3d1b742a200078fab363d89e0ec7527c4a64"
+    },
+    {
+      "asset": "disabled_ui.png",
+      "source": "GameTask/AutoSkip/Assets/1920x1080/disabled_ui.png",
+      "sha256": "96759fb9b99f85d274c888718ff102ef47f31bd17cf939ba813ffda556f0dd5f"
+    },
+    {
+      "asset": "icon_daily_reward.png",
+      "source": "GameTask/AutoSkip/Assets/1920x1080/icon_daily_reward.png",
+      "sha256": "42d123059d001a72949f74394eb2d6a9f1da30b2ab79fd801fcc2dc99c187860"
+    },
+    {
+      "asset": "icon_exclamation.png",
+      "source": "GameTask/AutoSkip/Assets/1920x1080/icon_exclamation.png",
+      "sha256": "b0bdebda7e020e1150a6e3ae870b320c30b948f7cc6cb39b155bb8237994d6be"
+    },
+    {
+      "asset": "icon_explore.png",
+      "source": "GameTask/AutoSkip/Assets/1920x1080/icon_explore.png",
+      "sha256": "e79a28f80d0cd1b5da55c0ad36c2bcb59036dedafa474a42800a5c2453cd585d"
+    },
+    {
+      "asset": "icon_option.png",
+      "source": "GameTask/AutoSkip/Assets/1920x1080/icon_option.png",
+      "sha256": "b4f03c5641447fc30f2a3a92ab189e0fbc55444985c9baeedd68d3d506e68505"
+    },
+    {
+      "asset": "paimon_menu.png",
+      "source": "GameTask/Common/Element/Assets/1920x1080/paimon_menu.png",
+      "sha256": "d58ebcfe3d0b27adba3285fe3daac5fea0d15e1ab220eb81015f8e83d8424773"
+    },
+    {
+      "asset": "prompt_dialog_left_bottom_star.png",
+      "source": "GameTask/Common/Element/Assets/1920x1080/prompt_dialog_left_bottom_star.png",
+      "sha256": "7f1fd00ad13b651ba1dabbd4a07131ab27f38aa5f086be99a492c875ad57c91a"
+    },
+    {
+      "asset": "revive_confirm.png",
+      "source": "GameTask/AutoFight/Assets/1920x1080/confirm.png",
+      "sha256": "19f87f076f3505365dee09fe2b921b542661914eed8f76de43dc4b31868088c0"
+    },
+    {
+      "asset": "submit_goods.png",
+      "source": "GameTask/AutoSkip/Assets/1920x1080/submit_goods.png",
+      "sha256": "ad293722323dfd6df48c1cf3c459dcfe9d1d3ef90698ea2e3f2d464cfac48494"
+    }
+  ],
+  "confirmed_frame": {
+    "sha256": "be4d67f88b17e7e8b9139e5d0bd9fa49cd71571cbd45ab123d54593707f11243",
+    "resize": [
+      1920,
+      1080
+    ],
+    "distributed": false,
+    "description": "Private source screenshot; only the cropped recognition glyph templates are included."
+  },
+  "derived_assets": [
+    {
+      "asset": "donna_farewell.png",
+      "crop": [
+        1325,
+        792,
+        110,
+        32
+      ],
+      "meaning": "confirmed visible 打扰了。 glyphs; not an OCR model"
+    },
+    {
+      "asset": "donna_name.png",
+      "crop": [
+        929,
+        852,
+        66,
+        38
+      ],
+      "meaning": "confirmed 唐娜 speaker label"
+    }
+  ],
+  "adaptation": "BetterGI dialogue/option/main template semantics, selected ROIs and exit loop ported to a bounded state machine. Literal Donna name/exit templates added after ChatExit failed on real fixtures; all actions use guarded single-step bridge.",
+  "dependencies": "Python standard library, Windows WIC/D3D11, MSVC and Windows SDK; no Python packages.",
+  "base_core_sha256": "a6d11f8d566860a5ed43f3cca45f9e991e54bf9991240c804d77e631a180b786",
+  "speaker_fix": {
+    "template_source": {
+      "sha256": "be4d67f88b17e7e8b9139e5d0bd9fa49cd71571cbd45ab123d54593707f11243",
+      "normalized_crop": [
+        929,
+        852,
+        66,
+        38
+      ],
+      "heldout_failure_used_for_template": false,
+      "distributed": false
+    },
+    "method": "gold glyph channel and one-pixel Gaussian smoothing",
+    "threshold": 0.94,
+    "asset": "assets/donna_name_gold.png",
+    "asset_sha256": "b7f5eb74a1440cf97424eb9b9082ab88828895c259f729082e41a72e001465f5",
+    "vision_sha256": "77dda18e966b5e13e80304df4d4ee95b8bb67d6102a9df1150c790216d1df6b8",
+    "scope": "Donna zhCN only; not general NPC recognition"
+  },
+  "source_url": "https://github.com/babalae/better-genshin-impact",
+  "git_commit_note": "Original local snapshot had no Git metadata; source file hashes below are the provenance record."
+}

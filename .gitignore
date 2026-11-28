@@ -1,0 +1,31 @@
+# 本机认证、绑定、画面和运行记录，不随仓库上传。
+/bridge-state/
+/state/
+/screenshots/
+/runs/
+/evidence/
+/launcher-receipts/
+/test-scenes/
+/ARTIFACTS.json
+/bridge-launch.json
+/launcher-result.json
+/*SELFTEST.json
+/WHEEL_CURRENT_MOCK.json
+/WHEEL_CURRENT_OWNED.json
+
+# 只提交源码，不提交本机构建物。
+__pycache__/
+*.pyc
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.log
+*.tmp
+.env
+.env.*
+.venv/
+.vs/
